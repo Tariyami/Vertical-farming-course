@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vertical Garden: 10 Easy Steps</title>
+    <style>
+      :root {
+        --bg: #f7fff8;
+        --card: #ffffff;
+        --muted: #6b7268;
+        --accent: #2f8f4a; /* primary green */
+        --accent-soft: #e6f5ea;
+        --border: #e6efe7;
+        --glass: rgba(255, 255, 255, 0.6);
+        --radius: 12px;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, var(--bg), #f0fff1);
+        color: #14361f;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding: 28px 20px;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #6cc57a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 20px;
+        box-shadow: 0 6px 18px rgba(47, 143, 74, 0.16);
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0;
+      }
+      p.lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      button.btn {
+        background: var(--accent);
+        color: white;
+        border: 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(47, 143, 74, 0.14);
+      }
+      button.btn.ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .step-card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: 0 6px 16px rgba(10, 20, 10, 0.04);
+        border: 1px solid var(--border);
+      }
+      .step-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .step-num {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .step-title {
+        font-size: 16px;
+        margin: 0;
+      }
+      .step-sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      ul {
+        margin: 10px 0 0 18px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+
+      .meta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .pill {
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 6px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Responsive */
+      @media (min-width: 760px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">VG</div>
+          <div>
+            <h1 id="site-title">Vertical Garden — 10 Easy Steps</h1>
+            <p class="lead" id="site-sub">
+              A simple guide to start leafy vegetables at home
+            </p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="translateBtn" class="btn" onclick="toggleLang()">
+            Translate to বাংলা
+          </button>
+          <button id="printBtn" class="btn ghost" onclick="window.print()">
+            Print
+          </button>
+        </div>
+      </header>
+
+      <main id="steps">
+        <!-- Steps are injected by JavaScript -->
+      </main>
+
+      <footer>
+        <div>
+          Made with 🌿 — Light green theme. Toggle language to switch between
+          English and Bangla.
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const content = {
+        en: {
+          title: "Vertical Garden — 10 Easy Steps",
+          subtitle: "A simple guide to start leafy vegetables at home",
+          translateBtn: "Translate to বাংলা",
+          steps: [
+            {
+              title: "Step 1: Choose the Right Place",
+              bullets: [
+                "Pick a clean spot that gets 4–6 hours of sunlight every day.",
+                "If the sun is too strong, cover with a thin net or plastic sheet to protect the plants.",
+                "You can do it on rooftops, balconies, or small backyard spaces.",
+              ],
+              meta: [
+                "Ideal Temperature: 18°C to 28°C — best for leafy vegetables.",
+                "If hotter: add shade or sprinkle water to cool. If colder: cover with clear plastic.",
+              ],
+            },
+            {
+              title: "Step 2: Gather Materials",
+              bullets: [
+                "Plastic bottles, trays, or bamboo racks",
+                "Cocopeat or sand mixed with compost (no soil needed)",
+                "Clean water (not salty or dirty)",
+                "Vegetable seeds: spinach, lettuce, coriander, mint",
+                "A hand sprayer or small jug for watering",
+              ],
+            },
+            {
+              title: "Step 3: Build the Vertical Structure",
+              bullets: [
+                "Make 3–4 layers one above another using bamboo, wood, or iron frame.",
+                "Keep some space (10–12 inches) between layers for sunlight and air.",
+                "Make small holes in each tray or bottle bottom for drainage so extra water comes out.",
+              ],
+            },
+            {
+              title: "Step 4: Prepare the Growing Medium",
+              bullets: [
+                "Mix 2 parts cocopeat + 1 part compost + a little sand.",
+                "This keeps the roots strong and allows air and water to pass easily.",
+                "Fill each container with this mixture.",
+              ],
+              tip: "Tip: It should feel moist, not fully wet.",
+            },
+            {
+              title: "Step 5: Plant the Seeds",
+              bullets: [
+                "Choose easy crops like spinach or lettuce to start.",
+                "Sprinkle seeds evenly on top.",
+                "Cover lightly with the same cocopeat mix.",
+                "Water gently so the seeds stay in place.",
+              ],
+              meta: [
+                "Germination temp: around 22–27°C. Seeds need warmth to sprout fast.",
+              ],
+            },
+            {
+              title: "Step 6: Water and Care",
+              bullets: [
+                "Check plants every morning and evening.",
+                "If the top looks dry, spray some water.",
+                "Don’t flood it — roots should stay moist, not swimming.",
+                "Every week, mix a little liquid fertilizer in the water (organic compost water or cow dung water).",
+              ],
+              meta: [
+                "Humidity: aim 60–80% — spray water in the air if too dry. If too wet, open small holes for airflow.",
+              ],
+            },
+            {
+              title: "Step 7: Light and Air",
+              bullets: [
+                "Plants need both light and air to grow strong.",
+                "Keep the system where there’s fresh air movement.",
+                "If the sun is weak, use a white LED or tube light close to plants (but not too hot).",
+                "Make sure the bottom layers also get some light.",
+              ],
+              meta: [
+                "Light time: 10–12 hours per day; nights should be dark for rest.",
+              ],
+            },
+            {
+              title: "Step 8: Check the Water",
+              bullets: [
+                "Use clean normal water — not salty or from drain.",
+                "Once a week, replace the old water from trays.",
+                "Keep pH between 6–7 (if unknown, taste — water should not be sour or salty).",
+              ],
+              meta: [
+                "Water temperature: keep around 20–25°C. Too hot water can harm roots.",
+              ],
+            },
+            {
+              title: "Step 9: Protect the Plants",
+              bullets: [
+                "Keep the area clean and dry at the bottom.",
+                "Remove yellow or damaged leaves.",
+                "If insects come, spray neem water or garlic-water — natural and safe.",
+                "Avoid chemical pesticides in closed places.",
+              ],
+            },
+            {
+              title: "Step 10: Harvest",
+              bullets: [
+                "Spinach: 20–25 days",
+                "Lettuce: 30–35 days",
+                "Mint: 40 days",
+              ],
+              meta: [
+                "Cut the upper leaves, leave the bottom to grow again.",
+                "Wash properly and sell fresh vegetables — chemical-free and clean.",
+              ],
+            },
+          ],
+        },
+
+        bn: {
+          title: "ভার্টিক্যাল গার্ডেন — ১০টি সহজ ধাপ",
+          subtitle: "ঘরে পাতার সবজি চাষ করার একটি সহজ গাইড",
+          translateBtn: "Translate to English",
+          steps: [
+            {
+              title: "ধাপ ১: সঠিক স্থান নির্বাচন করুন",
+              bullets: [
+                "এমন এক পরিচ্ছন্ন স্থান বেছে নিন যেখানে প্রতিদিন ৪–৬ ঘণ্টা সূর্যালোক পড়ে।",
+                "সূর্য খুব তীব্র হলে পাতলা জাল বা প্লাস্টিক শীট দিয়ে গাছগুলো রক্ষা করুন।",
+                "আপনি ছাদ, বারান্দা বা ছোট আঙিনায় এটি করতে পারেন।",
+              ],
+              meta: [
+                "সুন্দর তাপমাত্রা: ১৮°C থেকে ২৮°C — বেশিরভাগ পাতাযুক্ত সবজির জন্য উপযুক্ত।",
+                "গরম হলে ছায়া দিন বা আশেপাশে পানি ছিটিয়ে ঠাণ্ডা করুন। ঠান্ডা হলে পরিষ্কার প্লাস্টিক দিয়ে ঢেকে রাখুন।",
+              ],
+            },
+            {
+              title: "ধাপ ২: উপকরণ সংগ্রহ করুন",
+              bullets: [
+                "প্লাস্টিক বোতল, ট্রে, বা বাঁশের র‍্যাক",
+                "কোকার peat (cocopeat) বা বালু মিশিয়ে কম্পোস্ট (মাটি নয়)",
+                "পরিষ্কার পানি (লবণাক্ত বা ময়লা নয়)",
+                "সবজির বীজ: পালং শাক, লেটুস, ধনেপাতা, পুদিনা",
+                "জল দিতে ছোট স্প্রে বা কুলা",
+              ],
+            },
+            {
+              title: "ধাপ ৩: ভার্টিক্যাল স্ট্রাকচার তৈরি করুন",
+              bullets: [
+                "বাঁশ, কাঠ বা লোহার ফ্রেম ব্যবহার করে উপরে নিচে ৩–৪ লেয়ার বানান।",
+                "লেয়ারগুলোর মধ্যে সূর্য ও বায়ুর জন্য ১০–১২ ইঞ্চি ফাঁক রাখুন।",
+                "প্রতিটি ট্রে বা বোতলের নিচে ড্রেনের জন্য ছোট ছিদ্র করে দিন যেন অতিরিক্ত পানি বের হয়ে যায়।",
+              ],
+            },
+            {
+              title: "ধাপ ৪: গ্রোয়িং মিডিয়াম প্রস্তুত করুন",
+              bullets: [
+                "২ ভাগ cocopeat + ১ ভাগ কম্পোস্ট + একটু বালু মিশান।",
+                "এতে শিকড় শক্ত হয়ে ওঠে এবং বাতাস ও পানি সহজে চলে যায়।",
+                "প্রতিটি কণ্টেইনার এই মিশ্রণে পূর্ণ করুন।",
+              ],
+              tip: "টিপ: এটি আর্দ্র লাগবে, সম্পূর্ণ ভেজা নয়।",
+            },
+            {
+              title: "ধাপ ৫: বীজ রোপণ",
+              bullets: [
+                "শুরুতে পালং বা লেটুস এর মতো সহজ ফসল বেছে নিন।",
+                "বীজগুলো সমানভাবে ছড়িয়ে দিন।",
+                "হালকাভাবে cocopeat মিশ্রণে ঢেকে দিন।",
+                "বীজগুলো স্থির রাখতে সতর্কভাবে জল দিন।",
+              ],
+              meta: [
+                "অঙ্কুরোদগম তাপমাত্রা: প্রায় ২২–২৭°C। বীজ দ্রুত অঙ্কুরোদগমের জন্য উষ্ণতা প্রয়োজন।",
+              ],
+            },
+            {
+              title: "ধাপ ৬: পানি ও যত্ন",
+              bullets: [
+                "প্রতিদিন সকালে এবং সন্ধ্যায় গাছ পরীক্ষা করুন।",
+                "উপরের অংশ শুকিয়ে থাকলে কিছু পানি স্প্রে করুন।",
+                "জলে ডুবাবেন না — শিকড় ভেজা থাকলে চলবে, কিন্তু ভাসতে পারবেনা।",
+                "প্রতি সপ্তাহে জলটাতে একটু তরল সার মিশান (জৈব কম্পোস্ট জল বা গরুর গোবরের জল ব্যবহার করা যেতে পারে)।",
+              ],
+              meta: [
+                "আর্দ্রতা: বাতাস কিছুটা আর্দ্র রাখুন — প্রায় ৬০–৮০%। খুব শুকনো হলে দিনে এক বা দু'বার বাতাসে পানি স্প্রে করুন। খুব ভেজা হলে বাতাস চলাচলের জন্য ছোট গর্ত খুলে দিন।",
+              ],
+            },
+            {
+              title: "ধাপ ৭: আলো ও বায়ু",
+              bullets: [
+                "গাছ قوي বাড়তে আলো ও বাতাস উভয়ই প্রয়োজন।",
+                "এমন জায়গায় রাখুন যেখানে তাজা বাতাস চলাচল করে।",
+                "সূর্য দুর্বল হলে সাদা LED বা টিউব লাইট ব্যবহার করতে পারেন (কিন্তু বেশি গরম হবে না)।",
+                "নিচের লেয়ারগুলোতেও কিছু আলো নিশ্চিত করুন।",
+              ],
+              meta: [
+                "আলো সময়: প্রতিদিন ১০–১২ ঘণ্টা; রাতে অন্ধকার রাখতে দিন যাতে গাছ বিশ্রাম নিতে পারে।",
+              ],
+            },
+            {
+              title: "ধাপ ৮: পানি পরীক্ষা করুন",
+              bullets: [
+                "পরিষ্কার সাধারণ পানি ব্যবহার করুন — লবণাক্ত বা নর্দমার পানি নয়।",
+                "সপ্তাহে একবার ট্রে থেকে পুরোনো পানি বদলে দিন।",
+                "pH রাখুন ৬–৭ (জানেন না? স্বাদ নিন — পানি টল বা লবণাক্ত হওয়া উচিত নয়)।",
+              ],
+              meta: [
+                "জল তাপমাত্রা: প্রায় ২০–২৫°C রাখুন। খুব গরম পানি শিকড়কে ক্ষতিগ্রস্ত করতে পারে।",
+              ],
+            },
+            {
+              title: "ধাপ ৯: গাছ রক্ষা করুন",
+              bullets: [
+                "নীচের অংশ পরিষ্কার ও শুকনো রাখুন।",
+                "হলুদ বা ক্ষতিগ্রস্ত পাতা সরিয়ে ফেলুন।",
+                "পোকামাকড় এলে নয়েম বা রসুন-জল স্প্রে করুন — প্রাকৃতিক ও নিরাপদ।",
+                "বন্ধ জায়গায় রাসায়নিক কীটনাশক ব্যবহার এড়ান।",
+              ],
+            },
+            {
+              title: "ধাপ ১০: ফসল তোলা",
+              bullets: [
+                "পালং: ২০–২৫ দিন",
+                "লেটুস: ৩০–৩৫ দিন",
+                "পুদিনা: ৪০ দিন",
+              ],
+              meta: [
+                "উপরের পাতা কেটে নিন, নীচের অংশ রেখে দিন যাতে আবার বেড়ে ওঠে।",
+                "ভালভাবে ধুয়ে তাজা সবজি বিক্রি করুন — রাসায়নিকমুক্ত ও পরিষ্কার।",
+              ],
+            },
+          ],
+        },
+      };
+
+      // current language
+      let lang = "en";
+
+      function render() {
+        const data = content[lang];
+        document.getElementById("site-title").textContent = data.title;
+        document.getElementById("site-sub").textContent = data.subtitle;
+        document.getElementById("translateBtn").textContent = data.translateBtn;
+
+        const container = document.getElementById("steps");
+        container.innerHTML = "";
+
+        data.steps.forEach((s, i) => {
+          const card = document.createElement("section");
+          card.className = "step-card";
+
+          const head = document.createElement("div");
+          head.className = "step-head";
+
+          const num = document.createElement("div");
+          num.className = "step-num";
+          num.textContent = i + 1;
+
+          const titleWrap = document.createElement("div");
+          const title = document.createElement("h3");
+          title.className = "step-title";
+          title.textContent = s.title;
+          const sub = document.createElement("div");
+          sub.className = "step-sub";
+          sub.textContent = s.tip ? s.tip || "" : "";
+
+          titleWrap.appendChild(title);
+          if (s.tip) titleWrap.appendChild(sub);
+
+          head.appendChild(num);
+          head.appendChild(titleWrap);
+
+          card.appendChild(head);
+
+          if (s.bullets && s.bullets.length) {
+            const ul = document.createElement("ul");
+            s.bullets.forEach((b) => {
+              const li = document.createElement("li");
+              li.textContent = b;
+              ul.appendChild(li);
+            });
+            card.appendChild(ul);
+          }
+
+          if (s.meta && s.meta.length) {
+            const metaDiv = document.createElement("div");
+            metaDiv.className = "meta";
+            s.meta.forEach((m) => {
+              const p = document.createElement("div");
+              p.className = "pill";
+              p.textContent = m;
+              metaDiv.appendChild(p);
+            });
+            card.appendChild(metaDiv);
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      function toggleLang() {
+        lang = lang === "en" ? "bn" : "en";
+        render();
+      }
+
+      // initial render
+      render();
+    </script>
+  </body>
+</html>
